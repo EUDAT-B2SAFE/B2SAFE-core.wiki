@@ -22,7 +22,7 @@ the **subject** list can include iRODS user names, who are authorized to execute
     "accept_format": "application/json",
     "debug" : "False"
 }`  
-pay attention to use the character "/" at the end of the **baseuri**. And do not set **debug** to "True" when you are executing the B2SAFE irods rules.
+The **baseuri**, the **username**, the **password** and the **prefix** are provided by the PID registry service provider. Pay attention to use the character "/" at the end of the **baseuri**. And do not set **debug** to "True" when you are executing the B2SAFE irods rules.
 
 - log.manager.conf: this is the configuration for the logging mechanism  
 `{
