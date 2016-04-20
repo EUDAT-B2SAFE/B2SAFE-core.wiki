@@ -17,7 +17,7 @@ For the detailed procedure see install.txt in the root directory of the package.
 Quick start
 ---------------
 Once deployed, it is possible to start registering an object to the PID registry, creating a persistent identifier for it (see [example](https://github.com/EUDAT-B2SAFE/B2SAFE-core/wiki/PID-registration-example)).  
-Then it is possible to replicate the object and verify that the PID registration has been completed correctly.
+Then it is possible to replicate the object and verify that the PID registration has been completed correctly (see [example](https://github.com/EUDAT-B2SAFE/B2SAFE-core/wiki/Data-replication-example)).
 
 ---------------
 Documentation
