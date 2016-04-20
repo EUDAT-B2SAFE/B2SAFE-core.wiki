@@ -7,13 +7,17 @@ The Service offers functionality for the long term data preservation. The main f
 ---------------
 Deployment
 ---------------
-
 See install.txt .
+
+---------------
+Quick start
+---------------
+Once deployed, it is possible to start registering an object to the PID registry, creating a persistent identifier for it.
+Then it is possible to replicate the object and verify that the PID registration has been completed correctly.
 
 ---------------
 Documentation
 ---------------
-
 http://eudat.eu/services/userdoc
 
 ---------------
@@ -29,3 +33,8 @@ Therefore in order to manage concurrent requests coming from, for example, 30 us
 - Fix:
 
     An iRODS [development package](https://github.com/irods/contrib/tree/master/microservices/administration/msifree_microservice_out) is needed. The installation instructions are here: https://github.com/irods/contrib/issues/7#issuecomment-172605195. Once installed, it is possible to use the microservice msifree_microservice_out to avoid the memory leak issue, setting to "true" the parameter _msiFreeEnabled_ in the function _getConfParameters_ in the rule set file _local.re_ .
+
+---------------
+License
+---------------
+It is released under BSD license.
