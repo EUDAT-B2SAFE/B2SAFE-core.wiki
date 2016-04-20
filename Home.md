@@ -18,7 +18,7 @@ Configuration
 ---------------
 There are two main places where the configuration is set:  
 1. the directory _/opt/eudat/b2safe/conf_ : [here](https://github.com/EUDAT-B2SAFE/B2SAFE-core/wiki/Python-script-configuration) are stored the configuration files of the python scripts;  
-2. the file _/opt/eudat/b2safe/rulebase/local.re_ : here are recorded the options for the B2SAFE iRODS rules.
+2. the file _/opt/eudat/b2safe/rulebase/local.re_ : [here](https://github.com/EUDAT-B2SAFE/B2SAFE-core/wiki/Rule-set-configuration) are recorded the options for the B2SAFE iRODS rules.
 
 ---------------
 Quick start
