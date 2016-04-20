@@ -7,13 +7,16 @@ The Service offers functionality for the long term data preservation. The main f
 ---------------
 Deployment
 ---------------
-See install.txt .
+An iRODS server version >= 4.0.x is required.  
+An iRODS server version >= 4.1.x is advised.  
+Some of the functions could work with older iRODS versions, but there is neither guarantee nor support for them.
+
+For the detailed procedure see install.txt in the root directory of the package.
 
 ---------------
 Quick start
 ---------------
-Once deployed, it is possible to start registering an object to the PID registry, creating a persistent identifier for it.
-Then it is possible to replicate the object and verify that the PID registration has been completed correctly.
+Once deployed, it is possible to start registering an object to the PID registry, creating a persistent identifier for it. Then it is possible to replicate the object and verify that the PID registration has been completed correctly.
 
 ---------------
 Documentation
