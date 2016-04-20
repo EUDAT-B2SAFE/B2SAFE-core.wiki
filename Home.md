@@ -16,7 +16,9 @@ For the detailed procedure see install.txt in the root directory of the package.
 ---------------
 Configuration
 ---------------
-
+There are two main places where the configuration is set:  
+1. the directory _/opt/eudat/b2safe/conf_ : here are stored the configuration files of the python scripts;  
+2. the file _/opt/eudat/b2safe/rulebase/local.re_ : here are recorded the options for the B2SAFE iRODS rules.
 
 ---------------
 Quick start
@@ -25,7 +27,6 @@ Once deployed, it is possible to start registering an object to the PID registry
 Then it is possible to replicate the object and verify that the PID registration has been completed correctly (see [example](https://github.com/EUDAT-B2SAFE/B2SAFE-core/wiki/Data-replication-example)).
 
 ***
-
 ### [Documentation](https://github.com/EUDAT-B2SAFE/B2SAFE-core/wiki/Documentation)
 ### [Known issues](https://github.com/EUDAT-B2SAFE/B2SAFE-core/wiki/Known-issues)
 ### [License](https://github.com/EUDAT-B2SAFE/B2SAFE-core/wiki/License)
