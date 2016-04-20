@@ -8,6 +8,6 @@ Provides parameters for the connection with the EPIC service (PID registry). The
  - **serverID**:      the id related the irods service [irods://hostnameWithFullDomain:1247]
  - **epicDebug**:     the debug level for the EPIC client scripts [2]
 
-- parseCredentials (*baseuri, *username, *prefix, *password)  
+- **parseCredentials** (*baseuri, *username, *prefix, *password)  
 Parse the credentials to connect to an EPIC server. The aame parameters listed [here](https://github.com/EUDAT-B2SAFE/B2SAFE-core/wiki/Python-script-configuration).
 
