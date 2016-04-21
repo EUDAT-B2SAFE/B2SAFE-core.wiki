@@ -21,8 +21,8 @@ The above code, placed in /_etc/irods/core.re_, will enforce the permission to e
 
 The aforementioned ACLs can be associated to roles, exploiting the role based approach described in the [readme](https://github.com/EUDAT-B2SAFE/B2SAFE-core/blob/master/scripts/authN_and_authZ/README.md).
 
-## Typical workflows
-
-
+## [Typical workflows](https://github.com/EUDAT-B2SAFE/B2SAFE-core/wiki/Workflows)
 
 ## Performance
+
+## PID service (EPIC, HSv8)
