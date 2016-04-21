@@ -41,7 +41,7 @@ Provides parameters for the message management mechanism
 Parse the credentials to connect to an EPIC server. The same parameters listed [here](https://github.com/EUDAT-B2SAFE/B2SAFE-core/wiki/Python-script-configuration).
 
 - **rp_getRpIngestParameters**(*protectArchive, *archiveOwner)  
-REquired only for interaction with DSPACE archiving tool.
+Required only for interaction with DSPACE archiving tool.
 
 ### Keep off
 The following functions do not influence the behavior of the B2SAFE rules, therefore please do not modify them. They are required only for very specific tasks.  
