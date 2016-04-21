@@ -13,8 +13,9 @@ The ACLs on iRODS rules are enforced applying the rule **EUDATAuthZ**(*user, *ac
 For example:  
 
     acPreProcForExecCmd(*cmd, *args, *addr, *hint) {
-    if (*cmd != "authZmanager.py") {
-        EUDATAuthZ("$userNameClient#$rodsZoneClient", *cmd, *args, *response);
+        if (*cmd != "authZmanager.py") {
+            EUDATAuthZ("$userNameClient#$rodsZoneClient", *cmd, *args, *response);
+        }
     }
 The above code, placed in /_etc/irods/core.re_, will enforce the permission to execute external commands according to the assertions defined in the file _authZ.map.json_ described [here](https://github.com/EUDAT-B2SAFE/B2SAFE-core/wiki/Python-script-configuration).  
 
