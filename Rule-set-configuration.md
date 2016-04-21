@@ -10,11 +10,11 @@ Provides parameters for the connection with the EPIC service (PID registry). The
 
 - **getAuthZParameters**(*authZMapPath) 
 Provides parameters for the [authorization mechanism](https://github.com/EUDAT-B2SAFE/B2SAFE-core/wiki/Documentation#authorization)
- - **authZMapPath**:   the file path to the authorization map, containing the authorization assertions.
+ - `authZMapPath`:   the file path to the authorization map, containing the authorization assertions.
 
 - **getLogParameters**(*logConfPath)
 Provides parameters for the logging mechanism
- - **logConfPath**: the file path to the logging configuration.
+ - `logConfPath`: the file path to the logging configuration.
 
 - **parseCredentials** (*baseuri, *username, *prefix, *password)  
 Parse the credentials to connect to an EPIC server. The same parameters listed [here](https://github.com/EUDAT-B2SAFE/B2SAFE-core/wiki/Python-script-configuration).
