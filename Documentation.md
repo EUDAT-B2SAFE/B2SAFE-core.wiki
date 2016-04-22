@@ -54,7 +54,7 @@ The current PID registry system in EUDAT is based on the [EPIC implementation of
 
 The upgrade to the new handle library can be done as follows:  
 - install b2handle library  
-- create private/public keys, certificates and interacts with the PID registry administrator to get the public key uploaded  
+- create private/public keys, certificates and interacts with the PID registry administrator to get the public key uploaded (see [here](https://github.com/EUDAT-B2SAFE/B2SAFE-core/wiki/B2HANDLE-library-configuration))  
 - test the new python client called _epicclient2.py_ alongside the working _epicclient.py_. It is enough to extend the existing credentials file with new parameters and add the certificates location in there.
 - to switch over: change link _/var/lib/irods/iRODS/server/bin/cmd/epicclient.py_ to point to _/opt/eudat/b2safe/cmd/epicclient2.py_ .
 
