@@ -1,5 +1,8 @@
 The following functions are included in the rule set _/opt/eudat/b2safe/rulebase/local.re_ :  
 
+- **getEUDATLoggerLevel**(*euLogLevel)  
+Provides parameters for the server side logging level of the EUDAT iRODS rules.
+
 - **getEpicApiParameters**(*credStoreType, *credStorePath, *epicApi, *serverID, *epicDebug)  
 Provides parameters for the connection with the EPIC service (PID registry). They must be configured by the B2SAFE administrator in order to enable the PID registration.
  - `credStoreType`: states if the file path is based on irods namespace or on the filesystem [os | irods]
