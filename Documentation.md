@@ -1,5 +1,5 @@
 ## User documentation
-http://eudat.eu/services/userdoc (not updated yet)
+http://eudat.eu/services/userdoc
 
 ## Authentication
 The B2SAFE service relies on the [authentication mechanisms supported by iRODS](https://docs.irods.org/master/manual/authentication/). However there is a preference for the GSI scheme, since it is used for the integration with other EUDAT services, like [B2ACCESS](https://eudat.eu/services/b2access) and MyProxy.
@@ -61,4 +61,4 @@ The upgrade to the new handle library can be done as follows:
 Please note that the _msiCurlEnabled_ option is not compatible with the HSv8, so it should not be enabled in case of interaction with the new HSv8 API.  
 
 [1]: https://github.com/EUDAT-B2SAFE/B2SAFE-core/wiki/Rule-set-configuration "local.re"
-[2]: https://github.com/EUDAT-B2SAFE/B2HANDLE "B2HANDLE library"
+[2]: https://github.com/EUDAT-B2SAFE/B2HANDLE/releases/latest "B2HANDLE library"
