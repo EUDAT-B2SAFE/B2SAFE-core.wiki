@@ -5,7 +5,7 @@ To register an object with a new PID, it is possible to
 1) To define a rule that can be invoked by an iRODS icommand called [irule](https://docs.irods.org/master/icommands/user/#irule) means to create a file similar to this (call it, for example, test_rule.r):  
 
     PID_DO_reg {
-      *iCATCache = bool("true");
+      *iCATCache = "true";
       EUDATCreatePID(*parent_pid, *source, *ror, *iCATCache, *newPID);
       writeLine("stdout","PID: *newPID");
     }
