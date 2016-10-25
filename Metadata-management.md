@@ -1,6 +1,8 @@
 ### Initial concept
 Look at the [design document](https://raw.githubusercontent.com/wiki/EUDAT-B2SAFE/B2SAFE-core/B2SAFEmetadatamanagement-design.pdf).
 ### Initial implementation
+It is possible to find the related scripts [here][1].
+
 The first implementation of the manifest document adopts the METS format, according to the [METS schema](http://www.loc.gov/standards/mets/mets.xsd).  
 The METS model is a container which can accomodate different metadata models. The Library of Congress (LOC) METS web site hosts some examples of [METS profiles](http://www.loc.gov/standards/mets/profiles) which combine different metadata schemas (PREMIS, MODS, MIX, DC, etc.). EUDAT should implement its own profile, but it is necessary to implement and consolidate the manifest schema before thinking about it. Particularly interesting is the profile ECHO Dep Generic METS Profile for Preservation and Digital Repository Interoperability because it mixes PREMIS and METS models.  
   
@@ -163,5 +165,68 @@ And the metadata relations described in the following json-ld file:
   ]
 }
 ```
-The use of json-ld to describe the metadata relations requires the definition of a [controlled vocabulary](https://raw.githubusercontent.com/wiki/EUDAT-B2SAFE/B2SAFE-core/EudatControlledVocabulary.jsonld).
+The use of json-ld to describe the metadata relations requires the definition of a [controlled vocabulary](https://raw.githubusercontent.com/wiki/EUDAT-B2SAFE/B2SAFE-core/EudatControlledVocabulary.jsonld).  
+
+The aforementioned example shows the adopted approach to ingest metadata into the B2SAFE service. The json-ld format and controlled vocabulary are flexible enough to support unix-like syntax to define the data and metadata entity patterns. For example:   
+```
+all the files ending with the character sequence ".hdf5" are data and all the file ending with ".meta" are metadata and are associated to the hdf5 file with the same name.
+
+{
+  "@type": "Entity",
+  "path": "_:*.hdf5",
+  "type": "Data",
+  "format": "HDF5"
+},
+
+{
+  "@type": "Entity",
+  "path": "_:${name}.meta",
+  "type": "DescriptiveMetaData",
+  "format": "MyFormat"
+  "isRelatedTo": [
+    { "@id": "_:${name}.hdf5" }
+  ]
+}
+```
+The whole process is implemented through two separate scripts:  
+* mets_factory.py: it takes a collection path in input and provide a METS file as output. The input path can be a file system or an iRODS path:
+```
+$ ./mets_factory.py -h
+usage: mets_factory.py [-h] [-dbg] [-d] (-i IRODS | -f FILESYSTEM) confpath
+  
+METS factory
+  
+positional arguments:
+  confpath              path to the configuration file
+  
+optional arguments:
+  -h, --help            show this help message and exit
+  -dbg, --debug         enable debug
+  -d, --dryrun          run without performing any real change
+  -i IRODS, --irods IRODS
+                        irods path
+  -f FILESYSTEM, --filesystem FILESYSTEM
+                        fs path
+```
+* b2safe_neo4j_client.py: it takes an iRODS path to a manifest file as input, parses it and uploads the content to a neo4j instance:
+```
+$ ./b2safe_neo4j_client.py -h
+usage: b2safe_neo4j_client.py [-h] [-dbg] [-d] confpath path
+B2SAFE graphDB client
+positional arguments:
+  confpath       path to the configuration file
+  path           irods path to the data
+optional arguments:
+  -h, --help     show this help message and exit
+  -dbg, --debug  enable debug
+  -d, --dryrun   run without performing any real change
+```  
+The final result of the process in the graphDB appears like this:
+![neo4j picture](https://raw.githubusercontent.com/wiki/EUDAT-B2SAFE/B2SAFE-core/neo4j_b2safe_pictures-example.png)
+
 ### Roadmap
+The next steps will address the following topics:  
+1. Decrease the Manifest To Graph Time (MTGT) of, at least, one order of magnitude: it means to optimize the manifest parsing, metadata retrieving, and graphDB writing operations.  
+2. Support a hierarchy of manifest files: it would allow to decrease the size of each single manifest, making it easier to parse and, also, allowing to process multipe sub-collections in parallel.  
+
+[1]: https://github.com/EUDAT-B2SAFE/B2SAFE-core/tree/master/scripts/metadata "metadata scripts"
