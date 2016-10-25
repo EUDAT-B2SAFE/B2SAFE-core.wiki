@@ -12,6 +12,7 @@ An iRODS server version >= 4.1.x is advised.
 Some of the functions could work with older iRODS versions, but there is neither guarantee nor support for them.
 
 For the detailed procedure see install.txt in the root directory of the package.
+A nagios-like probe has been dveloped too, it can be found in the directory _monitoring_ of the package. The README file in the irods folder describe the deployment procedure.
 
 ---------------
 Configuration
