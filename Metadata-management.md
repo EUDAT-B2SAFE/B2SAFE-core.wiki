@@ -163,4 +163,5 @@ And the metadata relations described in the following json-ld file:
   ]
 }
 ```
+The use of json-ld to describe the metadata relations requires the definition of a [controlled vocabulary](https://raw.githubusercontent.com/wiki/EUDAT-B2SAFE/B2SAFE-core/EudatControlledVocabulary.jsonld).
 ### Roadmap
