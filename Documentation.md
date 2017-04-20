@@ -75,8 +75,7 @@ If you already installed B2SAFE employing the EPIC API you can upgrade to the ne
 
 To switch to _epicclient2.py_ in B2SAFE do:
 - change link _/var/lib/irods/iRODS/server/bin/cmd/epicclient.py_ to point to _/opt/eudat/b2safe/cmd/epicclient2.py_.
-- adjust the the parameter _epicAPI_ in _/opt/eudat/b2safe/rulebase/local.re_.
- - *epicApi=\<handle_server_url\>
+
 
 Please note that the _msiCurlEnabled_ option is not compatible with the HSv8, so it should not be enabled in case of interaction with the new HSv8 API. If you previously enabled iRODS with the CURL plugin and made use of it in B2SFE you need to set
 ```
