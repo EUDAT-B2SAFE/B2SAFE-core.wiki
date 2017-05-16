@@ -79,11 +79,11 @@ The json file is stored with the following path:
 
 ***
 
-### Register PIDs for a whole collection recursively {look at [test rule][4]}
+### Register PIDs for a whole collection recursively
 
 The flow is the same as depicted above for a single digital object, however there is no way to get back the list of PIDs yet.
 
-**replication**  
+**registration**  
 
     PID_Coll_reg {  
     on (($objPath == "My collection of registered data") {  
