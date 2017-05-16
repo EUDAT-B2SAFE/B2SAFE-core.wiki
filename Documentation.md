@@ -89,7 +89,7 @@ in _/opt/eudat/b2safe/rulebase/local.re_.
 ---------------
 Experimental features
 ---------------
-###[Metadata management](https://github.com/EUDAT-B2SAFE/B2SAFE-core/wiki/Metadata-management)
+### [Metadata management](https://github.com/EUDAT-B2SAFE/B2SAFE-metadata/wiki)
 
 [1]: https://github.com/EUDAT-B2SAFE/B2SAFE-core/wiki/Rule-set-configuration "local.re"
 [2]: https://github.com/EUDAT-B2SAFE/B2HANDLE/releases/latest "B2HANDLE library"
