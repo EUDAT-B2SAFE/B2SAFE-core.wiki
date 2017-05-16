@@ -36,21 +36,23 @@ In case you are using the new python client relying on the b2handle library for 
 }`
   
 - metadataManager.conf: this is for the experimental metadata management feature, which is disabled by default  
->    [Logging]  
->    log_level=INFO  
->    log_file=/var/log/irods/metadataManager.log  
+```
+   [Logging]  
+   log_level=INFO  
+   log_file=/var/log/irods/metadataManager.log  
+```
 
 - msgManager.conf: this is for the experimental message management feature, which is disabled by default  
 ```
->    # section containing the logging options
->    [Logging]
->    # possible values: INFO, DEBUG, ERROR, WARNING, CRITICAL
->    log_level=INFO
->    log_file=/var/log/irods/messageManager.log
->    [Connector]
->    #key=lkjhsdf87304wrjf93w84ryowjdf0923038kkkk3
->    key=
->    #endpoint=https://messaging-devel.argo.grnet.gr/v1/projects/EUDAT2020
->    endpoint= 
+   # section containing the logging options
+   [Logging]
+   # possible values: INFO, DEBUG, ERROR, WARNING, CRITICAL
+   log_level=INFO
+   log_file=/var/log/irods/messageManager.log
+   [Connector]
+   #key=lkjhsdf87304wrjf93w84ryowjdf0923038kkkk3
+   key=
+   #endpoint=https://messaging-devel.argo.grnet.gr/v1/projects/EUDAT2020
+   endpoint= 
 ```
 [1]: https://github.com/EUDAT-B2SAFE/B2SAFE-core/wiki/Documentation#pid-service-epic-hsv8 "HSv8 credential"
