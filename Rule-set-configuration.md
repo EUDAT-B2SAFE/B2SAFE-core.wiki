@@ -37,7 +37,7 @@ Provides parameters for the metadata management mechanism
 
 - **getMessageParameters**(*msgLogPath, *enabled)  
 Provides parameters for the message management mechanism
- - `msgLogPath`: the file path to the message log file.
+ - `msgConfPath`: the file path to the message conf file.
  - `enabled`:    boolean value to enable (if true) globally the the usage of the messaging system
 
 - **parseCredentials** (*baseuri, *username, *prefix, *password)  
