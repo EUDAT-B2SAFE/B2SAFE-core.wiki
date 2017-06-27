@@ -105,6 +105,7 @@ The following bulk actions are defined:
 * MODIFY
 * REPLACE
 * DELETE
+
 The only new function is the `REPLACE` function. It causes a string to be replaced with a new string in a field in the handle.
 
 An example input is as follows:
