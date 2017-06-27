@@ -82,7 +82,7 @@ The search function is invoked as follows:
 
     ./epicclient2.py os <path>/<credentials_file> search {URL,CHECKSUM} value
 
-The handle database is searched for either URL or CHECKSUM with the given value. It gives back the handles which match.
+The handle database is searched for either `URL` or `CHECKSUM` with the given value. It gives back the handles which match.
 
 ## relation
 Add a relation in 10320/LOC in a handle.
@@ -90,6 +90,7 @@ The relation function is invoked as follows:
 
     ./epicclient2.py os <path>/<credentials_file> relation ppid cpid
 
+Extend the `10320/LOC` field with an extra value. It is special because the `10320/LOC` field is an xml formatted string.
 
 ## bulk
 Perform bulk operations on handles.
@@ -97,7 +98,7 @@ The bulk function is invoked as follows:
 
     ./epicclient2.py os <path>/<credentials_file> bulk --input <input_file> --result <output_result_file>
 
-The bulk actions are read from an input file and executed. The result of each action is put in a result file. Between each field a space is put.
+The bulk actions are read from an input file and executed. The result of each action is put in a result file. The separator in the input file is a single space.
 The following bulk actions are defined:
 
 * CREATE
@@ -106,7 +107,7 @@ The following bulk actions are defined:
 * REPLACE
 * DELETE
 
-The only new function is the `REPLACE` function. It causes a string to be replaced with a new string in a field in the handle.
+The only new function is the `REPLACE` function. It causes a string to be replaced with a new string in a field in the handle. This allows you to update for instance an URL containing `tes.com` with `test.com` in `http://tes.com`
 
 ### CREATE
 implementation of CREATE action:
