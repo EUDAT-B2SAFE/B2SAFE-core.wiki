@@ -114,22 +114,84 @@ implementation of CREATE action:
 CREATE 841/uuid http://www.test841.com
 CREATE 841/uuid http://www.test841.com 1223456789
 CREATE 841/uuid http://www.test841.com 1223456789 http://hdl.handle.net/841/test
-CREATE 841/uuid http://www.test841.com 1223456789 http://hdl.handle.net/841/test BOEKIE=zoekie;AAP=mies
-CREATE 841/uuid http://www.test841.com none http://hdl.handle.net/841/test BOEKIE=zoekie;AAP=mies
-CREATE 841/uuid http://www.test841.com none none BOEKIE=zoekie;AAP=mies
-CREATE 841/uuid http://www.test841.com 123456789 none BOEKIE=zoekie;AAP=mies
-CREATE 841/test841_1 http://www.test841.com 123456789 none BOEKIE=zoekie;AAP=mies
+CREATE 841/uuid http://www.test841.com 1223456789 http://hdl.handle.net/841/test BOEKIE=zoekie;AAP=noot
+CREATE 841/uuid http://www.test841.com none http://hdl.handle.net/841/test BOEKIE=zoekie;AAP=noot
+CREATE 841/uuid http://www.test841.com none none BOEKIE=zoekie;AAP=noot
+CREATE 841/uuid http://www.test841.com 123456789 none BOEKIE=zoekie;AAP=noot
+CREATE 841/test841_1 http://www.test841.com 123456789 none BOEKIE=zoekie;AAP=noot
 ```
 line breakdown:
 
-item 1: CREATE
-item 2: prefix/uuid or prefix/suffix. Use a new uuid or use the defined suffix. when uuid overwrite=False, otherwise True. The process is faster with the suffix filled in. Otherwise it does a check first if the handle already exists. This makes it slower.
-item 3 URL to be filled in
-item 4 none or checksum
-item 5 none or 10320/LOC
-item 6 none or key/value pairs in a ";' separated list.
+* item 1: CREATE
+* item 2: prefix/uuid or prefix/suffix. Use a new uuid or use the defined suffix. when uuid overwrite=False, otherwise True. The process is faster with the suffix filled in. Otherwise it does a check first if the handle already exists. This makes it slower.
+* item 3 URL to be filled in
+* item 4 none or CHECKSUM
+* item 5 none or 10320/LOC
+* item 6 none or key/value pairs in a ";' separated list.
+
 Items 4 through 6 are optionals.
 
+### READ
+
+implementation of READ action:
+```
+READ 841/test841_01
+READ 841/test841_01 BOEKIE
+```
+line breakdown:
+
+* item 1: READ
+* item 2: handle.
+* item 3: key for key/value pair to read.
+
+Item 3 is optional. If the optional is filled in the key/value pair will be shown. Otherwise the whole handle will be shown.
+
+### MODIFY
+
+implementation of MODIFY action:
+```
+MODIFY 841/test841_01 BOEKIE zoeken
+```
+line breakdown:
+
+* item 1: MODIFY
+* item 2: handle.
+* item 3: key for key/value pair to modify.
+* item 4: value for key/value pair to modify to.
+
+### REPLACE
+
+implementation of REPLACE action:
+```
+REPLACE 841/test841_02 CHECKSUM 345 543
+```
+line breakdown:
+
+* item 1: REPLACE
+* item 2: handle.
+* item 3: key for key/value pair to replace.
+* item 4: value for key/value pair to replace.
+* item 5: value for key/value pair to replace with.
+
+The replace action will replace stringA with stringB in a key/value pair in one specific handle. 
+
+### DELETE
+
+implementation of DELETE action:
+```
+DELETE 841/a1a72f78-4b4e-11e7-8298-5254000df0ed CHECKSUM
+DELETE 841/a1a72f78-4b4e-11e7-8298-5254000df0ed
+```
+line breakdown:
+
+* item 1: DELETE
+* item 2: handle.
+* item 3 Key for key/value pair to remove
+
+Item 3 is optional. If the optional is filled in the key/value pair will be removed. Otherwise the whole handle will be removed.
+
+
+### example test input file for bulk operation
 
 An example input is as follows:
 ```
