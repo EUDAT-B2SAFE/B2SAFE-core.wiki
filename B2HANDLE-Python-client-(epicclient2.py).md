@@ -108,6 +108,29 @@ The following bulk actions are defined:
 
 The only new function is the `REPLACE` function. It causes a string to be replaced with a new string in a field in the handle.
 
+### CREATE
+implementation of CREATE action:
+```
+CREATE 841/uuid http://www.test841.com
+CREATE 841/uuid http://www.test841.com 1223456789
+CREATE 841/uuid http://www.test841.com 1223456789 http://hdl.handle.net/841/test
+CREATE 841/uuid http://www.test841.com 1223456789 http://hdl.handle.net/841/test BOEKIE=zoekie;AAP=mies
+CREATE 841/uuid http://www.test841.com none http://hdl.handle.net/841/test BOEKIE=zoekie;AAP=mies
+CREATE 841/uuid http://www.test841.com none none BOEKIE=zoekie;AAP=mies
+CREATE 841/uuid http://www.test841.com 123456789 none BOEKIE=zoekie;AAP=mies
+CREATE 841/test841_1 http://www.test841.com 123456789 none BOEKIE=zoekie;AAP=mies
+```
+line breakdown:
+
+item 1: CREATE
+item 2: prefix/uuid or prefix/suffix. Use a new uuid or use the defined suffix. when uuid overwrite=False, otherwise True. The process is faster with the suffix filled in. Otherwise it does a check first if the handle already exists. This makes it slower.
+item 3 URL to be filled in
+item 4 none or checksum
+item 5 none or 10320/LOC
+item 6 none or key/value pairs in a ";' separated list.
+Items 4 through 6 are optionals.
+
+
 An example input is as follows:
 ```
 CREATE 841/test841_01 http://www.test841.com
