@@ -97,11 +97,65 @@ The bulk function is invoked as follows:
 
     ./epicclient2.py os <path>/<credentials_file> bulk --input <input_file> --result <output_result_file>
 
+The bulk actions are read from an input file and executed. The result of each action is put in a result file. Between each field a space is put.
 The following bulk actions are defined:
 
-*
-*
-*
-*
-*
+* CREATE
+* READ
+* MODIFY
+* REPLACE
+* DELETE
+The only new function is the `REPLACE` function. It causes a string to be replaced with a new string in a field in the handle.
 
+An example input is as follows:
+```
+CREATE 841/test841_01 http://www.test841.com
+CREATE 841/test841_02 http://www.test841.com 123456789
+CREATE 841/test841_03 http://www.test841.com 123456789 http://www.test.com
+CREATE 841/test841_04 http://www.test841.com 123456789 http://www.test.com AAP=noot;JUT=jul
+CREATE 841/test841_05 http://www.test841.com 123456789 none AAP=noot;JUT=jul
+CREATE 841/test841_06 http://www.test841.com none http://www.test.com AAP=noot;JUT=jul
+CREATE 841/test841_07 http://www.test841.com none none AAP=noot;JUT=jul
+READ 841/test841_01 URL
+READ 841/test841_02 URL
+READ 841/test841_02 CHECKSUM
+READ 841/test841_03 URL
+READ 841/test841_03 CHECKSUM
+READ 841/test841_03 10320/LOC
+READ 841/test841_04 URL
+READ 841/test841_04 CHECKSUM
+READ 841/test841_04 10320/LOC
+READ 841/test841_04 AAP
+READ 841/test841_04 JUT
+READ 841/test841_05 URL
+READ 841/test841_05 CHECKSUM
+READ 841/test841_05 10320/LOC
+READ 841/test841_05 AAP
+READ 841/test841_05 JUT
+READ 841/test841_06 URL
+READ 841/test841_06 CHECKSUM
+READ 841/test841_06 10320/LOC
+READ 841/test841_06 AAP
+READ 841/test841_06 JUT
+READ 841/test841_07 URL
+READ 841/test841_07 CHECKSUM
+READ 841/test841_07 10320/LOC
+READ 841/test841_07 AAP
+READ 841/test841_07 JUT
+MODIFY 841/test841_07 JUT joep
+READ 841/test841_07 JUT
+READ 841/test841_02 CHECKSUM
+REPLACE 841/test841_02 CHECKSUM 345 543
+READ 841/test841_02 CHECKSUM
+REPLACE 841/test841_02 CHECKSUM 345 543
+REPLACE 841/test841_02 CHECKSUMM 345 543
+REPLACE 841/test841_021 CHECKSUM 345 543
+DELETE 841/test841_01
+DELETE 841/test841_02
+DELETE 841/test841_03
+DELETE 841/test841_04
+DELETE 841/test841_05
+DELETE 841/test841_06
+DELETE 841/test841_07 AAP
+DELETE 841/test841_07
+```
