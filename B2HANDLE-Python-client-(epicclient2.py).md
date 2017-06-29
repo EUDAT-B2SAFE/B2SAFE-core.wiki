@@ -121,6 +121,7 @@ line breakdown:
 * item 2: key for key/value pair to search in.
 * item 3: value for key/value pair to search for.
 
+The key has to be a valid key. It excepts more than the standard `URL` and `CHECKSUM` from the standard epicclient2.py search function. But for it to function with other keys you will need to add `allowed_search_keys` with a list in the json credentials file
 
 ### CREATE
 implementation of CREATE action:
