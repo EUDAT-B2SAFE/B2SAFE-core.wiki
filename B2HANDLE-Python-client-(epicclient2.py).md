@@ -101,6 +101,7 @@ The bulk function is invoked as follows:
 The bulk actions are read from an input file and executed. The result of each action is put in a result file. The separator in the input file is a single space.
 The following bulk actions are defined:
 
+* SEARCH
 * CREATE
 * READ
 * MODIFY
@@ -108,6 +109,18 @@ The following bulk actions are defined:
 * DELETE
 
 The only new function is the `REPLACE` function. It causes a string to be replaced with a new string in a field in the handle. This allows you to update for instance an URL containing `tes.com` with `test.com` in `http://tes.com`
+
+### SEARCH
+implementation of SEARCH action:
+```
+SEARCH URL http://www.test.com
+```
+line breakdown:
+
+* item 1: SEARCH
+* item 2: key for key/value pair to search in.
+* item 3: value for key/value pair to search for.
+
 
 ### CREATE
 implementation of CREATE action:
@@ -196,53 +209,56 @@ Item 3 is optional. If the optional is filled in the key/value pair will be remo
 
 An example input is as follows:
 ```
-CREATE 841/test841_01 http://www.test841.com
-CREATE 841/test841_02 http://www.test841.com 123456789
-CREATE 841/test841_03 http://www.test841.com 123456789 http://www.test.com
-CREATE 841/test841_04 http://www.test841.com 123456789 http://www.test.com AAP=noot;JUT=jul
-CREATE 841/test841_05 http://www.test841.com 123456789 none AAP=noot;JUT=jul
-CREATE 841/test841_06 http://www.test841.com none http://www.test.com AAP=noot;JUT=jul
-CREATE 841/test841_07 http://www.test841.com none none AAP=noot;JUT=jul
-READ 841/test841_01 URL
-READ 841/test841_02 URL
-READ 841/test841_02 CHECKSUM
-READ 841/test841_03 URL
-READ 841/test841_03 CHECKSUM
-READ 841/test841_03 10320/LOC
-READ 841/test841_04 URL
-READ 841/test841_04 CHECKSUM
-READ 841/test841_04 10320/LOC
-READ 841/test841_04 AAP
-READ 841/test841_04 JUT
-READ 841/test841_05 URL
-READ 841/test841_05 CHECKSUM
-READ 841/test841_05 10320/LOC
-READ 841/test841_05 AAP
-READ 841/test841_05 JUT
-READ 841/test841_06 URL
-READ 841/test841_06 CHECKSUM
-READ 841/test841_06 10320/LOC
-READ 841/test841_06 AAP
-READ 841/test841_06 JUT
-READ 841/test841_07 URL
-READ 841/test841_07 CHECKSUM
-READ 841/test841_07 10320/LOC
-READ 841/test841_07 AAP
-READ 841/test841_07 JUT
-MODIFY 841/test841_07 JUT joep
-READ 841/test841_07 JUT
-READ 841/test841_02 CHECKSUM
-REPLACE 841/test841_02 CHECKSUM 345 543
-READ 841/test841_02 CHECKSUM
-REPLACE 841/test841_02 CHECKSUM 345 543
-REPLACE 841/test841_02 CHECKSUMM 345 543
-REPLACE 841/test841_021 CHECKSUM 345 543
-DELETE 841/test841_01
-DELETE 841/test841_02
-DELETE 841/test841_03
-DELETE 841/test841_04
-DELETE 841/test841_05
-DELETE 841/test841_06
-DELETE 841/test841_07 AAP
-DELETE 841/test841_07
+SEARCH URL http://www.test841.com
+CREATE 841/TEST_841_01 http://www.test841.com
+SEARCH URL http://www.test841.com
+CREATE 841/TEST_841_02 http://www.test841.com 123456789
+CREATE 841/TEST_841_03 http://www.test841.com 123456789 http://www.test.com
+CREATE 841/TEST_841_04 http://www.test841.com 123456789 http://www.test.com AAP=noot;JUT=jul
+CREATE 841/TEST_841_05 http://www.test841.com 123456789 none AAP=noot;JUT=jul
+CREATE 841/TEST_841_06 http://www.test841.com none http://www.test.com AAP=noot;JUT=jul
+CREATE 841/TEST_841_07 http://www.test841.com none none AAP=noot;JUT=jul
+SEARCH URL http://www.test841*
+READ 841/TEST_841_01 URL
+READ 841/TEST_841_02 URL
+READ 841/TEST_841_02 CHECKSUM
+READ 841/TEST_841_03 URL
+READ 841/TEST_841_03 CHECKSUM
+READ 841/TEST_841_03 10320/LOC
+READ 841/TEST_841_04 URL
+READ 841/TEST_841_04 CHECKSUM
+READ 841/TEST_841_04 10320/LOC
+READ 841/TEST_841_04 AAP
+READ 841/TEST_841_04 JUT
+READ 841/TEST_841_05 URL
+READ 841/TEST_841_05 CHECKSUM
+READ 841/TEST_841_05 10320/LOC
+READ 841/TEST_841_05 AAP
+READ 841/TEST_841_05 JUT
+READ 841/TEST_841_06 URL
+READ 841/TEST_841_06 CHECKSUM
+READ 841/TEST_841_06 10320/LOC
+READ 841/TEST_841_06 AAP
+READ 841/TEST_841_06 JUT
+READ 841/TEST_841_07 URL
+READ 841/TEST_841_07 CHECKSUM
+READ 841/TEST_841_07 10320/LOC
+READ 841/TEST_841_07 AAP
+READ 841/TEST_841_07 JUT
+MODIFY 841/TEST_841_07 JUT joep
+READ 841/TEST_841_07 JUT
+READ 841/TEST_841_02 CHECKSUM
+REPLACE 841/TEST_841_02 CHECKSUM 345 543
+READ 841/TEST_841_02 CHECKSUM
+REPLACE 841/TEST_841_02 CHECKSUM 345 543
+REPLACE 841/TEST_841_02 CHECKSUMM 345 543
+REPLACE 841/TEST_841_021 CHECKSUM 345 543
+DELETE 841/TEST_841_01
+DELETE 841/TEST_841_02
+DELETE 841/TEST_841_03
+DELETE 841/TEST_841_04
+DELETE 841/TEST_841_05
+DELETE 841/TEST_841_06
+DELETE 841/TEST_841_07 AAP
+DELETE 841/TEST_841_07
 ```
