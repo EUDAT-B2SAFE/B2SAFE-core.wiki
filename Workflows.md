@@ -8,7 +8,7 @@ For most part of the examples a link to test rules is also included. Those rules
 
 **EUDAT/RoR** (was RoR): Repository of Records, <span class="st">the _repository_ where data was stored first</span>.  
 **PID**: Peristent identifier associated to a digital object or to a whole collection.  
-**PARENT** (was PPID): Parent PID, the persistent identifier associated to the source object in a replication chain.  
+**EUDAT/PARENT** (was PPID): Parent PID, the persistent identifier associated to the source object in a replication chain.  
 
 ***
 
