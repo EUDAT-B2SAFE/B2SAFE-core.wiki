@@ -23,6 +23,19 @@ It always needs a file with credentials. So it will always be invoked as follows
     deleting handle records.
 
     ...
+An example of the credentials file looks as follows:
+```
+{
+    "handle_server_url": "https://fully_qualified_host_name:port",
+    "private_key": "/<path>/21.T12996_USER01_310_privkey.pem",
+    "certificate_only": "/<path>/21.T12996_USER01_310_certificate_only.pem",
+    "prefix": "21.T12996",
+    "handleowner": "200:0.NA/21.T12996",
+    "reverselookup_username": "21.T12996",
+    "reverselookup_password": "my_very_secret_password",
+    "HTTPS_verify": "True"
+}
+```
 
 The script supports several functions. They are described with the help function. The only function which is not extensive subscribed in the help is the bulk function.
 
