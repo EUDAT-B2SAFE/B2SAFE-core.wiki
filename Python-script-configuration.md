@@ -17,30 +17,24 @@ the **subject** list can include iRODS user names, who are authorized to execute
  
 - credentials: they are the credentials for the python client which is the bridge between the B2SAFE and the PID registry  
 ```
-{ 
-    "baseuri": "https://epic.sara.nl/v2_test/handles/", 
-    "username": "XXX",
-    "prefix": "ZZZ",
-    "password": "YYYYYYYY",
-    "accept_format": "application/json",
-    "debug" : "False"
+{
+    "handle_server_url": "https://epic.sara.nl:8001",
+    "private_key": "/opt/eudat/b2safe/conf/330_XXX_USER1_privkey.pem",
+    "certificate_only": "/opt/eudat/b2safe/conf/330_certificate_only.pem",
+    "prefix": "XXX",
+    "handleowner": "200:0.NA/XXX",
+    "reverselookup_username": "XXX",
+    "reverselookup_password": "ZZZZZZZZ",
+    "HTTPS_verify": "/opt/eudat/b2safe/conf/TERENA-SSL-CA-3_bundle.crt"
 }
 ```  
-The **baseuri**, the **username**, the **password** and the **prefix** are provided by the PID registry service provider. Pay attention to use the character "/" at the end of the **baseuri**. And do not set **debug** to "True" when you are executing the B2SAFE irods rules.  
-In case you are using the new python client relying on the b2handle library for HSv8 look [here][1].
+The **reverselookup_username**, the **reverselookup_password** and the **prefix** are provided by the PID registry service provider.
 
 - log.manager.conf: this is the configuration for the logging mechanism  
 `{
    "log_level": "DEBUG",
    "log_dir": "/srv/irods/current/modules/B2SAFE/log"
 }`
-  
-- metadataManager.conf: this is for the experimental metadata management feature, which is disabled by default  
-```
-   [Logging]  
-   log_level=INFO  
-   log_file=/var/log/irods/metadataManager.log  
-```
 
 - msgManager.conf: this is for the experimental message management feature, which is disabled by default  
 ```
@@ -55,4 +49,3 @@ In case you are using the new python client relying on the b2handle library for 
    #endpoint=https://messaging-devel.argo.grnet.gr/v1/projects/EUDAT2020
    endpoint= 
 ```
-[1]: https://github.com/EUDAT-B2SAFE/B2SAFE-core/wiki/Documentation#pid-service-epic-hsv8 "HSv8 credential"
