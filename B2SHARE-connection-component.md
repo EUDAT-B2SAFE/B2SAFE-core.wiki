@@ -17,7 +17,7 @@ To install the component you have to do following steps:
   * create_md_file.py
   * and the whole directory “manifest”
 * add the rule “b2share.re” from B2SAFE-core/rulebase folder to the "rulebase" folder of your iRODS instance <your path to B2SAFE>/B2SAFE-core/rulebase
-* modify configuration files according to your environment as described in "Configuration files" section of this wiki page
+* add to your configuration folder <your path to B2SAFE>/B2SAFE-core/conf and modify the configuration files “b2safe_b2share.conf” and “create_md_file.conf” according to your environment as described in "Configuration" section of this wiki page
 * check for missing python libraries trying to run the major scripts with -d (dry run) option
   * b2shareclient.py
   * create_md_file.py
