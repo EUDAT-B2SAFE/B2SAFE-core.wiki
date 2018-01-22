@@ -70,3 +70,5 @@ Following assumptions were made:
 * the collections are copied and published just one time, even if the rule to publish them is executed multiple times.
 
 # Available functions of the python scripts
+
+# iRODS rules
