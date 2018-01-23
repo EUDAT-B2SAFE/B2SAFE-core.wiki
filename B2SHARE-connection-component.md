@@ -150,12 +150,12 @@ usage: create_md_file.py [-h] [--confpath CONFPATH] [-c COMMUNITYNAME] [-dbg] [-
 B2SAFE B2SHARE client
 
 optional arguments:
-  -h, --help            							show this help message and exit
-  --confpath CONFPATH   							path to the configuration file
-  -dbg, --debug         							enable debug
-  -d, --dryrun          							run without performing any real change
-  -u USERNAME, --userName USERNAME					iRODS user name
+  -h, --help            				show this help message and exit
+  --confpath CONFPATH   				path to the configuration file
+  -dbg, --debug         				enable debug
+  -d, --dryrun          				run without performing any real change
+  -u USERNAME, --userName USERNAME			iRODS user name
   -c COMMUNITYNAME, --communityName COMMUNITYNAME	B2Share community name
-  --collectionName COLLECTIONNAME					path to the collection where to create the metadata file
+  --collectionName COLLECTIONNAME			path to the collection where to create the metadata file
 ``` 
 # iRODS rules
