@@ -99,23 +99,23 @@ Depending on what function is called further options are needed to be specified.
 python b2shareclient.py draft -h
 usage: b2shareclient.py draft [-h] (-c COMMUNITYNAME | -i COMMUNITYID) [-ti TITLE] -cp COLLECTIONPATH
 optional arguments:
-  -h, --help            								show this help message and exit
-  -c COMMUNITYNAME, --communityName COMMUNITYNAME 		B2Share community name
-  -i COMMUNITYID, --communityID COMMUNITYID 			B2Share community id
-  -ti TITLE, --title TITLE 								title of the record
+  -h, --help            				show this help message and exit
+  -c COMMUNITYNAME, --communityName COMMUNITYNAME 	B2Share community name
+  -i COMMUNITYID, --communityID COMMUNITYID 		B2Share community id
+  -ti TITLE, --title TITLE 				title of the record
   -cp COLLECTIONPATH, --collectionPath COLLECTIONPATH 	path to the collection in iRODS with files
 
 python b2shareclient.py meta -h
 usage: b2shareclient.py meta [-h] -id RECORD_ID -md METADATA
 optional arguments:
-  -h, --help            				show this help message and exit
+  -h, --help            		show this help message and exit
   -id RECORD_ID, --record_id RECORD_ID	the b2share id of the record
-  -md METADATA, --metadata METADATA		path to the metadata JSON file of the record
+  -md METADATA, --metadata METADATA	path to the metadata JSON file of the record
   
 python b2shareclient.py pub -h
 usage: b2shareclient.py pub [-h] -pi REC_ID
 optional arguments:
-  -h, --help            		show this help message and exit
+  -h, --help            	show this help message and exit
   -pi REC_ID, --rec_id REC_ID	the b2share id of the record
 
 python b2shareclient.py listCommunities -h
@@ -126,20 +126,20 @@ optional arguments:
 python b2shareclient.py communitySchema -h
 usage: b2shareclient.py communitySchema [-h] (-cn COMMNAME | -ci COMMID)
 optional arguments:
-  -h, --help            				show this help message and exit
+  -h, --help            			show this help message and exit
   -cn COMMNAME, --commName COMMNAME		B2Share community name
   -ci COMMID, --commID COMMID			B2Share community id
 
 python b2shareclient.py getDraft -h
 usage: b2shareclient.py getDraft [-h] -di DRAFT_ID
 optional arguments:
-  -h, --help            				show this help message and exit
+  -h, --help            			show this help message and exit
   -di DRAFT_ID, --draft_id DRAFT_ID		the b2share id of the record
 
 python b2shareclient.py deleteDraft -h
 usage: b2shareclient.py deleteDraft [-h] -ddi DRAFT_TO_DELETE_ID
 optional arguments:
-  -h, --help            											show this help message and exit
+  -h, --help            						show this help message and exit
   -ddi DRAFT_TO_DELETE_ID, --draft_to_delete_id DRAFT_TO_DELETE_ID	the b2share id of the record
 ```
 
