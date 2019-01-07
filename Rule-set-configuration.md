@@ -23,6 +23,11 @@ Provides parameters for the logging mechanism
 Provides parameters for some B2SAFE configurations.  
  - `authzEnabled`:   if True the authorization mechanism enforces the assertions defined in the file retrieved by getAuthZParameters.
 
+- **getHttpApiParameters**(*serverApireg, *serverApipub)
+Provides parameters for the B2SAFE HTTP interfaces. 
+ - `serverApireg`: the endpoint of the HTTP API interface for data with PIDs (for example: https://hostnameWithFullDomain/api/registered)
+ - `serverApipub`: the endpoint of the HTTP API interface for public data (for example: https://hostnameWithFullDomain/api/public)
+
 ***
 ### Optional configurations
 
