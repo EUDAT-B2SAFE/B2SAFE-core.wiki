@@ -161,6 +161,8 @@ optional arguments:
   -u USERNAME, --userName USERNAME			iRODS user name
   -c COMMUNITYNAME, --communityName COMMUNITYNAME	B2Share community name
   --collectionName COLLECTIONNAME			path to the collection where to create the metadata file
+e.g.
+python create_md_file.py -dbg -d --confpath conf/create_md_file.conf -u julia -c EUDAT --collectionName /JuliasZone/home/julia/collection_A
 ``` 
 
 An example of a generated meta data file filled with some fake values in correct JSON format.
