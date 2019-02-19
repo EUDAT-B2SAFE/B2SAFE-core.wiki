@@ -63,8 +63,7 @@ The publishing path is the restricted iRODS collection where are copied the data
      * the update of the draft with the new PIDs
      * the publication in B2SHARE
 
-Following assumptions were made:
-* the collection has flat structure. Sub collections will be ignored and needed to be published individually. 
+Following assumptions were made: 
 * there is just one owner for each collection. 
 * the drafts are registered in B2SHARE just one time, even if the rule to scan for draft is executed multiple times.
 * the collections are copied and published just one time, even if the rule to publish them is executed multiple times.
