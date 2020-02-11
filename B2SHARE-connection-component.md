@@ -34,7 +34,7 @@ There are two major scripts for the B2SHARE connection component b2shareclientCL
 # Example Workflow
 Following workflow was considered during the component development:
 
-1. The user is registered at B2SHARE and has an B2SHARE access token. The user provides the b2share token to the B2SAFE administrator, who adds it to the user metadata: `imeta add -u \<irods_user_name\> access_token \<token_value\>`
+1. The user is registered at B2SHARE and has an B2SHARE access token. The user provides the b2share token to the B2SAFE administrator, who adds it to the user metadata: `imeta add -u <irods_user_name> access_token <token_value>`
 2. The user adds a specific metadata attribute to the collection, which will be used to create a draft:
 `imeta add -C \<collection_X\> EUDAT_B2SHARE_DRAFT EUDAT` (the last value is the community name)
 3. The B2SAFE administrator executes a rule to scan the repository for drafts:
