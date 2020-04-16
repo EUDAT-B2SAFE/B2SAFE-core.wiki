@@ -239,4 +239,4 @@ OK
 ```
 
 # worflow diagram
-
+![publish from B2SAFE to B2SHARE workflow ](https://raw.githubusercontent.com/wiki/EUDAT-B2SAFE/B2SAFE-core/use_cases_publish_to_b2share.png)
